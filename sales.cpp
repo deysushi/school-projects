@@ -7,9 +7,10 @@ using namespace std;
 int main()
 {
     int days = 0;
-    int sales = 0;
+    float sales = 0;
     float totalSales = 0;
     float average = 0;
+    const float target = 1000;
     int a = 0;
     int b = 0;
     
@@ -22,7 +23,7 @@ int main()
    while(days <= 0)
    {
     cout << "Invalid Number of Days!\n";
-    cout << "Enter the number of days: ";
+    cout << "Enter the number business of days: ";
     cin >> days;
     cout << endl;
    }
@@ -40,7 +41,7 @@ int main()
             cin >> sales;
         }
         // TARGET ACHIEVED OR NOT - IF - ELSE
-        if(sales >= 1000)
+        if(sales >= target)
         {
             a++;
         }
