@@ -18,11 +18,9 @@ int main()
     float targetHours = 20;
     string status = "";
 
-    do
-    {
-        cout << "\n=========================";
+        cout << "\n=============================";
         cout << "\nWEEKLY STUDY HOURS MONITORING";
-        cout << "\n=========================\n";
+        cout << "\n=============================\n";
 
         cout << "[1] Record Study Hours\n";
         cout << "[2] Display Study Hours\n";
@@ -30,9 +28,11 @@ int main()
         cout << "[4] Check Study Target\n";
         cout << "[0] Exit Program\n";
 
-        cout << "\n=========================\n";
+        cout << "\n=============================\n";
+    do
+    {
 
-        cout << "Enter Choice: ";
+        cout << "\nEnter Choice: ";
         cin >> menu;
 
           switch (menu)
@@ -61,19 +61,24 @@ int main()
                 cout << "Study Hours for Day " << i + 1 << ": ";
                 cin >> hours[i];
 
+                if (hours[i] < 0 || hours[i] > 24)
+                {
+                    cout << "Invalid hours! Must be 0 to 24.\n";
+                }
+
             } 
             while (hours[i] < 0 || hours[i] > 24);
 
             totalHours += hours[i];
         }
-         cout << totalHours << endl;
+       //  cout << "Total Study Hours: " << totalHours << endl;
         cout << "Study Hours Successfully Recorded!\n";
         break;
 
         case 2:
         if (days == 0)
         {
-            cout << "No data recorded yet." << endl;
+            cout << "\nNo data recorded yet." << endl;
         }
         else
         {
@@ -81,6 +86,63 @@ int main()
             {
                 cout << "Study Hours for Day " << i + 1 << ": " << hours[i] << endl;
             }
+        }
+        break;
+
+        case 3:
+        if (days == 0)
+        {
+            cout << "\nNo data recorded yet." << endl;
+        }
+        else
+        {
+        averageHours = totalHours / days;
+        highestHours = hours[0];
+        lowestHours = hours[0];
+
+       for (int l = 0; l < days; l++)
+       {
+        if (hours[l] < lowestHours)
+        {
+            lowestHours = hours[l];
+           // cout << "lowest is " << lowestHours << endl;
+        }
+       }
+         for (int j = 0; j < days; j++)
+       {
+        if (hours[j] > highestHours)
+        {
+            highestHours = hours[j];
+           // cout << "highest is " << hours[j] << endl;
+        }
+       }
+
+        cout << "\n===== STUDY SUMMARY =====\n";
+        cout << "Total Study Hours: " << totalHours << endl;
+        cout << "Average Study Hours: " << averageHours << endl;
+        cout << "Highest Study Hours: " << highestHours << endl;
+        cout << "Lowest Study Hours: " << lowestHours << endl;
+        }
+        break;
+
+        case 4:
+        if (days == 0)
+        {
+            cout << "\nNo data recorded yet." << endl;
+        }
+        else
+        {
+        if (totalHours >= targetHours)
+        {
+            status = "Target Achieved!";
+        }
+        else
+        {
+            status = "Target Not Achieved.";
+        }
+        cout << "\nStudy Target: " << targetHours << " hours" << endl;
+        cout << "Total Study Hours: " << totalHours << " hours" << endl;
+        cout << "Status: " << status << endl;
         }
         break;
 
